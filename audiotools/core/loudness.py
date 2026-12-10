@@ -72,7 +72,7 @@ class Meter(torch.nn.Module):
         Parameters
         ----------
         data : torch.Tensor
-            Audio data of shape (nb, nch, nt).
+            Audio data of shape (nb, nt, nch).
 
         Returns
         -------
@@ -105,7 +105,7 @@ class Meter(torch.nn.Module):
         Parameters
         ----------
         data : torch.Tensor
-            Audio data of shape (nb, nch, nt).
+            Audio data of shape (nb, nt, nch).
 
         Returns
         -------
@@ -133,7 +133,7 @@ class Meter(torch.nn.Module):
         Parameters
         ----------
         data : torch.Tensor
-            Audio data of shape (nb, nch, nt).
+            Audio data of shape (nb, nt, nch).
 
         Returns
         -------
@@ -152,12 +152,12 @@ class Meter(torch.nn.Module):
         Parameters
         ----------
         data : torch.Tensor
-            Audio data of shape (nb, nch, nt).
+            Audio data of shape (nb, nt, nch).
 
         Returns
         -------
         torch.Tensor
-            Filtered audio data.
+            Loudness of audio data.
         """
         return self.integrated_loudness(data)
 
@@ -179,12 +179,12 @@ class Meter(torch.nn.Module):
         Parameters
         ----------
         data : torch.Tensor
-            Audio data of shape (nb, nch, nt).
+            Audio data of shape (nb, nt, nch).
 
         Returns
         -------
         torch.Tensor
-            Filtered audio data.
+            Loudness of audio data.
         """
         if not torch.is_tensor(data):
             data = torch.from_numpy(data).float()
